@@ -1,11 +1,5 @@
 [
   {
-    "type": "block_comment",
-    "named": true,
-    "extra": true,
-    "fields": {}
-  },
-  {
     "type": "builtin",
     "named": true,
     "fields": {}
@@ -185,11 +179,6 @@
     }
   },
   {
-    "type": "string",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "tag_id",
     "named": true,
     "fields": {}
@@ -262,10 +251,6 @@
     "named": false
   },
   {
-    "type": "\"",
-    "named": false
-  },
-  {
     "type": "#",
     "named": false
   },
@@ -299,14 +284,6 @@
   },
   {
     "type": "..",
-    "named": false
-  },
-  {
-    "type": "/",
-    "named": false
-  },
-  {
-    "type": "/*",
     "named": false
   },
   {
@@ -382,6 +359,11 @@
     "named": false
   },
   {
+    "type": "block_comment",
+    "named": true,
+    "extra": true
+  },
+  {
     "type": "character",
     "named": true
   },
@@ -393,6 +375,10 @@
     "type": "line_comment",
     "named": true,
     "extra": true
+  },
+  {
+    "type": "string",
+    "named": true
   },
   {
     "type": "{",

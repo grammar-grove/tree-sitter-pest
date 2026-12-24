@@ -1,0 +1,50 @@
+==========
+Nested block comments
+==========
+
+/* outer /* inner */ still outer */
+a = { "x" /* /* */ */ }
+
+---
+
+(pest
+  (block_comment)
+  (grammar_rule
+    (identifier)
+    (expression
+      (term
+        (string)))
+      (block_comment)))
+
+==========
+Comment markers inside strings and line comments
+==========
+
+// not a block /* comment
+a = { "/*" ~ "//" ~ "*/" }
+
+---
+
+(pest
+  (line_comment)
+  (grammar_rule
+    (identifier)
+    (expression
+      (term
+        (string))
+      (infix_operator)
+      (term
+        (string))
+      (infix_operator)
+      (term
+        (string)))))
+
+==========
+Unterminated nested block comment
+:error
+==========
+
+a = { "x" }
+/* outer /* inner */
+
+---

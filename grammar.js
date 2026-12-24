@@ -1,6 +1,3 @@
-/* eslint-disable arrow-parens */
-/* eslint-disable camelcase */
-/* eslint-disable-next-line spaced-comment */
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 const CONST = /[A-Z][A-Z0-9_]*/;
@@ -13,6 +10,10 @@ module.exports = grammar({
 
   extras: ($) => [/\s/, $.line_comment, $.block_comment],
 
+  // Block comments nest, which a token cannot express. No rule accepts the unterminated form, so it is an error, and
+  // the scanner reads to the end of the file once instead of once for every "/*".
+  externals: ($) => [$.block_comment, $._unterminated_block_comment],
+
   conflicts: (_) => [],
 
   precedences: (_) => [],
@@ -21,34 +22,15 @@ module.exports = grammar({
     pest: ($) => repeat($.grammar_rule),
 
     grammar_rule: ($) =>
-      seq(
-        field("name", choice($.identifier, $.const)),
-        "=",
-        optional($.modifier),
-        "{",
-        $.expression,
-        "}",
-      ),
+      seq(field("name", choice($.identifier, $.const)), "=", optional($.modifier), "{", $.expression, "}"),
 
     push: ($) => seq("PUSH", "(", $.expression, ")"),
 
     push_literal: ($) => seq("PUSH_LITERAL", "(", $.string, ")"),
 
-    peek_slice: (_) =>
-      seq("PEEK", "[", optional(INTEGER), "..", optional(INTEGER), "]"),
+    peek_slice: (_) => seq("PEEK", "[", optional(INTEGER), "..", optional(INTEGER), "]"),
 
-    builtin: (_) =>
-      choice(
-        "ANY",
-        "DROP",
-        "EOI",
-        "NEWLINE",
-        "PEEK",
-        "PEEK_ALL",
-        "POP",
-        "POP_ALL",
-        "SOI",
-      ),
+    builtin: (_) => choice("ANY", "DROP", "EOI", "NEWLINE", "PEEK", "PEEK_ALL", "POP", "POP_ALL", "SOI"),
 
     const: (_) => CONST,
 
@@ -56,16 +38,9 @@ module.exports = grammar({
 
     modifier: (_) => choice("_", "@", "$", "!"),
 
-    expression: ($) =>
-      seq(optional("|"), $.term, repeat(seq($.infix_operator, $.term))),
+    expression: ($) => seq(optional("|"), $.term, repeat(seq($.infix_operator, $.term))),
 
-    term: ($) =>
-      seq(
-        optional($.node_tag),
-        repeat($.prefix_operator),
-        $._node,
-        repeat($.postfix_operator),
-      ),
+    term: ($) => seq(optional($.node_tag), repeat($.prefix_operator), $._node, repeat($.postfix_operator)),
 
     _node: ($) => choice(seq("(", $.expression, ")"), $._terminal),
 
@@ -89,43 +64,23 @@ module.exports = grammar({
         seq(
           "'",
           optional(
-            choice(
-              seq(
-                "\\",
-                choice(
-                  /[^xu]/,
-                  /u[0-9a-fA-F]{4}/,
-                  /u\{[0-9a-fA-F]+\}/,
-                  /x[0-9a-fA-F]{2}/,
-                ),
-              ),
-              /[^\\']/,
-            ),
+            choice(seq("\\", choice(/[^xu]/, /u[0-9a-fA-F]{4}/, /u\{[0-9a-fA-F]+\}/, /x[0-9a-fA-F]{2}/)), /[^\\']/),
           ),
           "'",
         ),
       ),
 
-    string: ($) =>
-      seq(
-        '"',
-        repeat(choice($._unescaped_double_string_fragment, $._escape_sequence)),
-        '"',
-      ),
-
-    _unescaped_double_string_fragment: (_) =>
-      token.immediate(prec(1, /[^"\\\r\n]+/)),
-
-    _escape_sequence: (_) =>
-      token.immediate(
+    string: (_) =>
+      token(
         seq(
-          "\\",
-          choice(
-            /[^xu]/,
-            /u[0-9a-fA-F]{4}/,
-            /u\{[0-9a-fA-F]+\}/,
-            /x[0-9a-fA-F]{2}/,
+          '"',
+          repeat(
+            choice(
+              /[^"\\\r\n]+/,
+              seq("\\", choice(/[^xu]/, /u[0-9a-fA-F]{4}/, /u\{[0-9a-fA-F]+\}/, /x[0-9a-fA-F]{2}/)),
+            ),
           ),
+          '"',
         ),
       ),
 
@@ -166,7 +121,5 @@ module.exports = grammar({
     comment: ($) => choice($.block_comment, $.line_comment),
 
     line_comment: (_) => token(seq(choice("///", "//!", "//"), /.*/)),
-
-    block_comment: (_) => seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/"),
   },
 });

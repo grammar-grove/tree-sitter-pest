@@ -19,7 +19,7 @@
   "]"
   "{"
   "}"
-] @punctuation
+] @punctuation.bracket
 
 ; Infix operators
 [
@@ -63,8 +63,7 @@
 ; Assignment — override @operator for "=" inside grammar_rule
 (grammar_rule "=" @punctuation)
 
-; Node tags: #name = → @type (yellow in Ayu, orange in Light, gray in Tomorrow)
-; distinct from @constant (orange in Ayu) in all themes
+; Node tags, "#name ="
 (node_tag) @type
 (tag_id) @type
 
