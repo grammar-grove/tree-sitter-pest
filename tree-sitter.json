@@ -1,18 +1,27 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
       "name": "pest",
-      "camelCase": "pest",
+      "camelcase": "Pest",
       "scope": "source.pest",
       "path": ".",
-      "file-types": [
-        "pest"
-      ],
-      "highlights": "queries/highlights.scm"
+      "file-types": ["pest"],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^pest$"
     }
   ],
   "metadata": {
-    "version": "0.1.0",
-    "license": "MIT"
+    "version": "0.2.0",
+    "license": "MIT",
+    "description": "Pest grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Jason Lee"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-pest"
+    }
   }
 }

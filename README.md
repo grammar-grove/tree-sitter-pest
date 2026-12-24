@@ -1,70 +1,36 @@
 # tree-sitter-pest
 
-The [Pest](https://pest.rs) grammar for the [tree-sitter](https://tree-sitter.github.io/tree-sitter/).
+[![CI](https://github.com/grammar-grove/tree-sitter-pest/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-pest/actions/workflows/ci.yml)
 
-## Usage
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Pest, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-```bash
-cargo add tree-sitter-pest
+## Origin
+
+Imported with its history from [pest-parser/tree-sitter-pest](https://github.com/pest-parser/tree-sitter-pest). Upstream changes are
+merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
+
+## Use
+
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
+
+## Develop
+
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
 ```
 
-## Development
-
-Requires [tree-sitter-cli](https://tree-sitter.github.io/tree-sitter/creating-parsers/):
-
-```bash
-cargo install --locked tree-sitter-cli
-npm install
-```
-
-### Generate & Build
-
-Regenerate the parser from `grammar.js` and compile the shared library:
-
-```bash
-tree-sitter generate -l
-tree-sitter build
-```
-
-### Test
-
-Run the test corpus in `test/corpus/`:
-
-```bash
-tree-sitter test
-```
-
-### Parse a file
-
-Parse a `.pest` file and print the syntax tree:
-
-```bash
-tree-sitter parse examples/grammar.pest
-```
-
-Check for errors in a file:
-
-```bash
-tree-sitter parse myfile.pest 2>&1 | grep -E "ERROR|MISSING"
-```
-
-### Highlight
-
-Preview syntax highlighting:
-
-```bash
-tree-sitter highlight examples/grammar.pest
-```
-
-### Playground
-
-Build the WASM module and launch the interactive playground:
-
-```bash
-tree-sitter build --wasm
-tree-sitter playground
-```
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
 
 ## License
 
-MIT
+[MIT](LICENSE), with the upstream authors' copyright retained.
