@@ -48,3 +48,20 @@ a = { "x" }
 /* outer /* inner */
 
 ---
+
+========================
+String spanning lines
+========================
+x = { "a
+b" ~ "c" }
+---
+
+(pest
+  (grammar_rule
+    (identifier)
+    (expression
+      (term
+        (string))
+      (infix_operator)
+      (term
+        (string)))))

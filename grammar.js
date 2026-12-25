@@ -75,10 +75,7 @@ module.exports = grammar({
         seq(
           '"',
           repeat(
-            choice(
-              /[^"\\\r\n]+/,
-              seq("\\", choice(/[^xu]/, /u[0-9a-fA-F]{4}/, /u\{[0-9a-fA-F]+\}/, /x[0-9a-fA-F]{2}/)),
-            ),
+            choice(/[^"\\]+/, seq("\\", choice(/[^xu]/, /u[0-9a-fA-F]{4}/, /u\{[0-9a-fA-F]+\}/, /x[0-9a-fA-F]{2}/))),
           ),
           '"',
         ),
